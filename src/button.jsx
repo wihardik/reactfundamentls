@@ -1,6 +1,6 @@
 const Button = (props) => {
   const handleclickinsidecomp = () => {
-    props.onclick();
+    props.handleChangeMessage();
   };
 
   return <button onClick={handleclickinsidecomp}>{props.children}</button>;

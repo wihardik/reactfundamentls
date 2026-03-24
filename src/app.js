@@ -4,31 +4,27 @@ import Text from "./text";
 import Input from "./input";
 
 const App = () => {
-  const handlepasscustomfunction = () => {
-    console.log("this is custom passed function ");
-  };
-  const [data, setdata] = useState([
-    { id: "a", text: "apple" },
-    { id: "b", text: "banana" },
-    { id: "c", text: "cherry" },
-  ]);
+  const [message, setmessage] = useState("hello hardik");
 
-  const removeitemfromlist = () => {
-    setdata((prev) => prev.slice(1));
-  };
+  const handlechangemessagefunction = () => {
 
+    console.log("before update",message)
+    setmessage((prev) => {
+    if(prev=="hello hardik"){
+        return "hello khushi"
+    }
+    else {
+        return "hello hardik"
+    }
+    });
+    console.log("after update",message);
+  };
   return (
     <>
-      {data.map((item, index) => (
-        <div key={index}>
-          {" "}
-          <Text>{item.text}</Text>
-          <Input>ds</Input>
-
-          <Text>{item.id}</Text>
-        </div>
-      ))}
-      <Button onclick={removeitemfromlist}>remove data</Button>
+      <h1>{message}</h1>
+      <Button handleChangeMessage={handlechangemessagefunction}>
+        change messsage
+      </Button>
     </>
   );
 };
